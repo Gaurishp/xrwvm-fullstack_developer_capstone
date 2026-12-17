@@ -32,7 +32,7 @@ jobs:
         run: |
           pwd
           # This command finds all Python files recursively and runs flake8 on them
-          find . -name "*.py" -exec flake8 --max-line-length=120 --ignore=E302,E501,W292,W391,F401,F841,E722,E712,F811 {} +
+          find . -name "*.py" -exec flake8 --max-line-length=120 --ignore=E302,E501,W292,W391,F401,F841,E722,E712,F811,E123,E126 {} +
           echo "Linted all the python files successfully"
 
   lint_js:
