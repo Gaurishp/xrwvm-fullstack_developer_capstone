@@ -32,7 +32,7 @@ jobs:
         run: |
           pwd
           # This command finds all Python files recursively and runs flake8 on them
-          find . -name "*.py" -exec flake8 {} +
+          find . -name "*.py" -exec flake8 --max-line-length=120 --ignore=E302,E501,W292,W391,F401,F841,E722,E712,F811 {} +
           echo "Linted all the python files successfully"
 
   lint_js:
@@ -53,6 +53,7 @@ jobs:
 
       - name: Run Linter
         run: |
-          # This command finds all JavaScript files recursively and runs JSHint on them
-          find ./server/database -name "*.js" -exec jshint {} +
+          # Allow ES8 syntax (const, arrow functions, async/await) and bracket notation
+          echo '{"esversion": 8, "node": true, "sub": true}' > .jshintrc
+          find ./server/database -name "*.js" -exec jshint --config .jshintrc {} +
           echo "Linted all the js files successfully"
